@@ -8,7 +8,6 @@ interface CamperCardProps {
   camper: Camper;
 }
 
-// Маппинг удобств на иконки из спрайта
 type FeatureConfig = {
   label: string;
   iconId: string;
@@ -43,21 +42,17 @@ const CamperEquipmentTag: React.FC<{ label: string; iconId: string }> = ({
 const CamperCard: React.FC<CamperCardProps> = ({ camper }) => {
   const [isFavorite, setIsFavorite] = useState(false);
 
-  // Расширяем тип Window для хранения избранного
   interface WindowWithFavorites extends Window {
     __favoriteCampers?: string;
   }
 
-  // Загружаем избранное из памяти при монтировании
   useEffect(() => {
-    // Используем переменную в памяти вместо localStorage
     const favoritesStr =
       (window as WindowWithFavorites).__favoriteCampers || "[]";
     const favorites = JSON.parse(favoritesStr) as string[];
     setIsFavorite(favorites.includes(camper.id));
   }, [camper.id]);
 
-  // Обработчик добавления/удаления из избранного
   const toggleFavorite = () => {
     const favoritesStr =
       (window as WindowWithFavorites).__favoriteCampers || "[]";
@@ -76,15 +71,12 @@ const CamperCard: React.FC<CamperCardProps> = ({ camper }) => {
     }
   };
 
-  // Формируем список удобств на основе данных из API
   const equipmentList: Array<{ label: string; iconId: string }> = [];
 
-  // Transmission
   if (camper.transmission === "automatic") {
     equipmentList.push(FEATURE_MAP.transmission);
   }
 
-  // Engine
   if (camper.engine === "petrol" || camper.engine === "diesel") {
     equipmentList.push({
       label: camper.engine.charAt(0).toUpperCase() + camper.engine.slice(1),
@@ -92,7 +84,6 @@ const CamperCard: React.FC<CamperCardProps> = ({ camper }) => {
     });
   }
 
-  // Boolean features
   if (camper.AC) equipmentList.push(FEATURE_MAP.AC);
   if (camper.bathroom) equipmentList.push(FEATURE_MAP.bathroom);
   if (camper.kitchen) equipmentList.push(FEATURE_MAP.kitchen);
@@ -103,7 +94,6 @@ const CamperCard: React.FC<CamperCardProps> = ({ camper }) => {
   if (camper.gas) equipmentList.push(FEATURE_MAP.gas);
   if (camper.water) equipmentList.push(FEATURE_MAP.water);
 
-  // Берем первое изображение из gallery
   const imageUrl = camper.gallery[0]?.thumb || camper.gallery[0]?.original;
 
   return (
