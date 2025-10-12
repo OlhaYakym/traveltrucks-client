@@ -15,7 +15,7 @@ type FeatureConfig = {
 
 const FEATURE_MAP: Record<string, FeatureConfig> = {
   transmission: { label: "Automatic", iconId: "icon-diagram" },
-  engine: { label: "Petrol", iconId: "icon-hugeicons_gas-stove" },
+  engine: { label: "Petrol", iconId: "icon-fuel-pump" },
   AC: { label: "AC", iconId: "icon-wind" },
   bathroom: { label: "Bathroom", iconId: "icon-ph_shower" },
   kitchen: { label: "Kitchen", iconId: "icon-cup-hot" },
