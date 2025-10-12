@@ -1,0 +1,56 @@
+.banner {
+  background-image: url("/BG - Picture@1x.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-left: 3rem;
+  color: white;
+}
+
+@media (min-resolution: 192dpi) {
+  .banner {
+    background-image: url("/BG - Picture@2x.jpg");
+  }
+}
+
+.content h1 {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 67%;
+  color: var(--inputs);
+}
+
+.content p {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  color: var(--inputs);
+  padding: 16px 0 40px 0;
+}
+
+.viewButton {
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  background: var(--button);
+  border-radius: 200px;
+  padding: 16px 48px;
+  width: 173px;
+  height: 56px;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.viewButton:hover {
+  background-color: #d84343;
+}

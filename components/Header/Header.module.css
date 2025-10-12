@@ -1,0 +1,50 @@
+.header {
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  padding: 24px 64px;
+  height: 72px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  color: #101828;
+  border-bottom: 1px solid #dadde1;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.spacer {
+  display: none;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  line-height: 24px;
+}
+
+.navList li a {
+  color: #101828;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navList li:hover a,
+.navList li.active a {
+  color: #d84343;
+  cursor: pointer;
+}

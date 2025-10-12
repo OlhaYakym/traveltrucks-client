@@ -1,0 +1,61 @@
+.catalogPage {
+  display: flex;
+  gap: 24px;
+  padding: 64px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.campersList {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loaderWrapper {
+  text-align: center;
+  padding: 40px;
+}
+
+.loaderSmall {
+  text-align: center;
+  padding: 20px;
+}
+
+.noData {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+.error {
+  color: #e44848;
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #fee;
+  border-radius: 8px;
+}
+
+.loadMoreBtn {
+  margin-top: 16px;
+  border: 1px solid var(--gray-light);
+  background-color: #ffffff;
+  border-radius: 200px;
+  padding: 16px 32px;
+  width: 145px;
+  height: 56px;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: var(--main);
+  transition: border 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loadMoreBtn:hover {
+  border: 1px solid var(--button-hover);
+}

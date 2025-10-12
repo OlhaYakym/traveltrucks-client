@@ -1,0 +1,163 @@
+.card {
+  display: flex;
+  gap: 24px;
+  border: 1px solid #dadde1;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 32px;
+  font-family: "Inter", sans-serif;
+  color: #101828;
+  background-color: #fff;
+  position: relative;
+  width: 888px;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 290px;
+  height: 310px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.header h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.priceWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 24px;
+  color: #101828;
+}
+
+.favorite {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heartIcon {
+  width: 26px;
+  height: 24px;
+  stroke: var(--main, #101828);
+  fill: none;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.heartActive {
+  stroke: var(--button, #e44848);
+  fill: var(--button, #e44848);
+}
+
+.subheader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  color: #101828;
+  margin-bottom: 8px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star {
+  color: #ffc531;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #101828;
+}
+
+.desc {
+  font-size: 16px;
+  color: #475467;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.featureTag {
+  background: #f2f4f7;
+  border-radius: 100px;
+  padding: 12px 18px;
+  font-size: 16px;
+  color: #101828;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.featureIcon {
+  font-size: 20px;
+}
+
+.showMoreBtn {
+  margin-top: auto;
+  width: 166px;
+  padding: 16px 40px;
+  background-color: #e44848;
+  border: none;
+  border-radius: 200px;
+  color: white;
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  align-self: flex-start;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.showMoreBtn:hover {
+  background-color: #d84343;
+}

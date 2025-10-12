@@ -1,0 +1,251 @@
+.form {
+  width: 641px;
+  padding: 44px 57px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 24, 40, 0.2);
+  border-radius: 20px;
+}
+
+.form h3 {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 120%;
+  color: var(--main);
+  margin-bottom: 8px;
+}
+
+.subTitle {
+  margin: 0 0 24px 0;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--gray);
+}
+
+.input {
+  width: 527px;
+  height: 60px;
+  padding: 18px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #101828;
+  background: #f7f7f7;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: rgba(16, 24, 40, 0.6);
+}
+
+.input:focus {
+  background: #f0f0f0;
+}
+
+.datePickerWrapper {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.textarea {
+  width: 527px;
+  height: 115px;
+  padding: 18px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #101828;
+  background: #f7f7f7;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  resize: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.textarea::placeholder {
+  color: rgba(16, 24, 40, 0.6);
+}
+
+.textarea:focus {
+  background: #f0f0f0;
+}
+
+.submitBtn {
+  display: block;
+  width: 166px;
+  margin: 0 auto;
+  padding: 16px 60px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ffffff;
+  background: var(--button);
+  border: none;
+  border-radius: 200px;
+  cursor: pointer;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+
+.submitBtn:hover,
+.submitBtn:active {
+  background: var(--button-hover);
+}
+
+/* React DatePicker custom styles */
+.datePickerWrapper :global(.react-datepicker__month-container) {
+  margin: 0;
+  padding: 0;
+}
+
+.datePickerWrapper :global(.react-datepicker__month) {
+  margin: 0;
+  padding: 0;
+}
+
+.datePickerWrapper :global(.react-datepicker__week) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.datePickerWrapper :global(.react-datepicker) {
+  font-family: inherit;
+  border: 1px solid var(--text);
+  border-radius: 20px;
+  padding: 12px;
+  width: 276px;
+  min-height: 274px;
+  box-sizing: border-box;
+}
+
+.datePickerWrapper :global(.react-datepicker__header) {
+  background-color: #ffffff;
+  border-bottom: none;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+
+.datePickerWrapper :global(.react-datepicker__current-month) {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 120%;
+  text-align: center;
+  color: var(--main);
+  margin-bottom: 12px;
+}
+
+.datePickerWrapper :global(.react-datepicker__day-names) {
+  border-bottom: 1px solid var(--text);
+  margin-bottom: 4px;
+}
+
+.datePickerWrapper :global(.react-datepicker__day-name) {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 11px;
+  text-align: center;
+  color: var(--text);
+  text-transform: uppercase;
+  width: 32px;
+  line-height: 32px;
+  margin: 2px;
+}
+
+.datePickerWrapper :global(.react-datepicker__day) {
+  color: #101828;
+  font-size: 13px;
+  width: 32px;
+  line-height: 32px;
+  margin: 2px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.datePickerWrapper :global(.react-datepicker__day:hover) {
+  background-color: #f0f0f0;
+  border-radius: 50%;
+}
+
+.datePickerWrapper :global(.react-datepicker__day--selected) {
+  background-color: #3e4a59;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+.datePickerWrapper :global(.react-datepicker__day--keyboard-selected) {
+  background-color: #3e4a59;
+  color: #ffffff;
+  border-radius: 50%;
+}
+
+.datePickerWrapper :global(.react-datepicker__day--outside-month) {
+  color: rgba(16, 24, 40, 0.3);
+}
+
+.datePickerWrapper :global(.react-datepicker__navigation) {
+  top: 16px;
+}
+
+.datePickerWrapper :global(.react-datepicker__navigation--previous) {
+  left: 20px;
+}
+
+.datePickerWrapper :global(.react-datepicker__navigation--next) {
+  right: 20px;
+}
+
+.datePickerWrapper :global(.react-datepicker__navigation-icon::before) {
+  border-color: #101828;
+  border-width: 2px 2px 0 0;
+  height: 7px;
+  width: 7px;
+}
+
+.datePickerWrapper :global(.react-datepicker__triangle) {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .form {
+    padding: 32px 24px;
+  }
+
+  .form h3 {
+    font-size: 18px;
+  }
+
+  .subTitle {
+    font-size: 14px;
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font-size: 14px;
+    padding: 16px;
+  }
+
+  .input {
+    height: 56px;
+  }
+
+  .textarea {
+    height: 100px;
+  }
+
+  .submitBtn {
+    width: 100%;
+  }
+}
