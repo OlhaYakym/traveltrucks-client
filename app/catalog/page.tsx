@@ -31,6 +31,7 @@ export default function CatalogPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(true);
+  const [allFilteredCampers, setAllFilteredCampers] = useState<Camper[]>([]);
 
   const componentFilters: ComponentFilters = {
     location: filters.location || "",
@@ -41,17 +42,12 @@ export default function CatalogPage() {
   useEffect(() => {
     setError(null);
     setLoading(true);
+    clearCampers();
+    setPage(1);
 
-    if (page === 1) clearCampers();
-
-    const shouldFetchAll =
-      filters.location || filters.CamperType || filters.equipment.length > 0;
-    const fetchLimit = shouldFetchAll ? 100 : PAGE_LIMIT;
-
-    fetchCampers({}, 1, fetchLimit)
+    fetchCampers({}, 1, 100)
       .then((data) => {
         const campersArray: Camper[] = Array.isArray(data) ? data : [];
-
         let filtered = campersArray;
 
         if (filters.location && filters.location.trim()) {
@@ -107,45 +103,50 @@ export default function CatalogPage() {
           });
         }
 
-        const startIndex = (page - 1) * PAGE_LIMIT;
-        const endIndex = startIndex + PAGE_LIMIT;
-        const paginatedResults = filtered.slice(startIndex, endIndex);
+        setAllFilteredCampers(filtered);
 
         if (filtered.length === 0) {
-          if (page === 1) {
-            setCampers([]);
-
-            if (
-              filters.location ||
-              filters.CamperType ||
-              filters.equipment.length > 0
-            ) {
-              setError("Nothing found for your filters");
-            } else {
-              setError("No campers available");
-            }
+          setCampers([]);
+          if (
+            filters.location ||
+            filters.CamperType ||
+            filters.equipment.length > 0
+          ) {
+            setError("Nothing found for your filters");
+          } else {
+            setError("No campers available");
           }
           setHasMore(false);
         } else {
-          if (page === 1) {
-            setCampers(paginatedResults);
-          } else {
-            addCampers(paginatedResults);
-          }
-
-          setHasMore(endIndex < filtered.length);
+          const firstPage = filtered.slice(0, PAGE_LIMIT);
+          setCampers(firstPage);
+          setHasMore(filtered.length > PAGE_LIMIT);
         }
       })
       .catch((err) => {
         console.error("Data loading error:", err);
         setError("Error loading data. Please try again later.");
         setHasMore(false);
-        if (page === 1) setCampers([]);
+        setCampers([]);
       })
       .finally(() => {
         setLoading(false);
       });
-  }, [filters, page, setCampers, addCampers, clearCampers]);
+  }, [filters, setCampers, clearCampers, setPage]);
+
+  useEffect(() => {
+    if (page === 1) return;
+
+    const startIndex = (page - 1) * PAGE_LIMIT;
+    const endIndex = startIndex + PAGE_LIMIT;
+    const paginatedResults = allFilteredCampers.slice(startIndex, endIndex);
+
+    if (paginatedResults.length > 0) {
+      addCampers(paginatedResults);
+    }
+
+    setHasMore(endIndex < allFilteredCampers.length);
+  }, [page, allFilteredCampers, addCampers]);
 
   const onFiltersChange = (newFilters: ComponentFilters) => {
     setFilters({
@@ -153,8 +154,6 @@ export default function CatalogPage() {
       equipment: newFilters.equipment,
       CamperType: newFilters.vehicleType,
     });
-    setPage(1);
-    setHasMore(true);
     setError(null);
   };
 
@@ -163,7 +162,7 @@ export default function CatalogPage() {
       <CatalogFilters filters={componentFilters} onChange={onFiltersChange} />
 
       <div className={styles.campersList}>
-        {loading && page === 1 && (
+        {loading && (
           <div className={styles.loaderWrapper}>
             <Loader />
           </div>
@@ -178,12 +177,6 @@ export default function CatalogPage() {
         )}
 
         {!loading && error && <div className={styles.error}>{error}</div>}
-
-        {loading && page > 1 && (
-          <div className={styles.loaderSmall}>
-            <Loader />
-          </div>
-        )}
 
         {!loading && !error && hasMore && campers.length > 0 && (
           <button
